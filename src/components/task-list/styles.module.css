@@ -57,8 +57,11 @@
 }
 
 .icons {
-  gap: 5px;
-  font-size: 15px;
+  display: flex;
+  gap: 10px;
+  position: absolute;
+  right: 10px;
+  top: 10px;
 }
 
 .edit-icon {
