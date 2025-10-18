@@ -1,0 +1,35 @@
+.task-form {
+  flex: 1;
+  background-color: #eff9f9;
+  padding: 30px;
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+  box-sizing: border-box;
+}
+.task-form input,
+.task-form button {
+  padding: 10px;
+  border: 1px solid #ccc;
+  border-radius: 8px;
+  font-size: 14px;
+}
+.task-form button {
+  background-color: #00bfa6;
+  color: white;
+  border: none;
+  cursor: pointer;
+  font-weight: bold;
+}
+.task-form button:hover {
+  background-color: #009f8c;
+}
+
+.error-input {
+  border: 2px solid red;
+  color: red;
+}
+.error-input::placeholder {
+  color: red;
+  font-style: italic;
+}

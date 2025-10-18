@@ -1,5 +1,5 @@
 import './App.css';
-import TaskManager from './components/TaskManager';
+import TaskManager from './components/task-manager';
 
 function App() {
   return (

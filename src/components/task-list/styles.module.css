@@ -1,0 +1,96 @@
+.task-list-container {
+  flex: 1;
+  background-color: #ffffff;
+  padding: 30px;
+  box-sizing: border-box;
+}
+
+.search-box {
+  width: 100%;
+  padding: 10px;
+  border-radius: 8px;
+  border: 1px solid #ccc;
+  margin-bottom: 15px;
+}
+
+.task-item {
+  background-color: #f0f9f9;
+  border: 1px solid #d4f0f0;
+  padding: 12px;
+  margin-bottom: 10px;
+  border-radius: 10px;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding-right: 60px;
+}
+.task-item h4 {
+  margin: 0;
+}
+.task-item p {
+  margin: 5px 0;
+  color: #444;
+}
+
+.task-title {
+  cursor: pointer;
+}
+.task-title-completed {
+  textdecoration: line-through;
+}
+
+.edit-input {
+  padding: 6px;
+  border: 1px solid #ccc;
+  border-radius: 6px;
+  margin-bottom: 5px;
+}
+
+.save-btn {
+  background-color: #00bfa6;
+  color: white;
+  border: none;
+  border-radius: 6px;
+  padding: 6px 12px;
+  cursor: pointer;
+}
+
+.icons {
+  gap: 5px;
+  font-size: 15px;
+}
+
+.edit-icon {
+  color: #00bfa6;
+  cursor: pointer;
+}
+
+.delete-icon {
+  color: red;
+  cursor: pointer;
+}
+
+@media (max-width: 300px) {
+  .icons {
+    gap: 5px;
+    font-size: 15px;
+  }
+  .edit-input {
+    padding: 2px;
+    border: 1px solid #ccc;
+    border-radius: 6px;
+    margin-bottom: 3px;
+  }
+}
+@media (max-width: 280px) {
+  .edit-input {
+    padding: 0px;
+    border: 1px solid #ccc;
+    border-radius: 6px;
+    margin-bottom: 2px;
+  }
+  .save-btn {
+    padding: 4px 10px;
+  }
+}

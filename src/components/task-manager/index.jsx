@@ -1,7 +1,7 @@
 import React, { useState } from 'react';
-import './TaskManager.css';
-import TaskForm from './TaskForm';
-import TaskList from './TaskList';
+import styles from './styles.module.css';
+import TaskForm from '../task-form';
+import TaskList from '../task-list';
 
 export default function TaskManager() {
   const [tasks, setTasks] = useState([]);
@@ -43,8 +43,7 @@ export default function TaskManager() {
 };
 
   return (
-    <div className="task-container">
-      
+    <div className={styles["task-container"]}>
       <TaskForm addTask={addTask} />
       <TaskList
         tasks={filteredTasks}
