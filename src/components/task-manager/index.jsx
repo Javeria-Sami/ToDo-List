@@ -36,9 +36,15 @@ export default function TaskManager() {
     setTasks(updatedTasks);
   };
 
-  const filteredTasks = tasks.filter((task) =>
+ const filteredTasks = tasks
+  .filter((task) =>
     task.title.toLowerCase().includes(searchTerm.toLowerCase())
-  );
+  )
+  .sort((a, b) => {
+    const priorityOrder = { High: 3, Medium: 2, Low: 1 };
+    return priorityOrder[b.priority] - priorityOrder[a.priority];
+  });
+
 
   const toggleComplete = (id) => {
     const  CompletedTask = tasks.map((task) =>
