@@ -60,9 +60,22 @@ export default function TaskList({
                   onChange={(e) => updateField(e.target.name, e.target.value)}
                   className={styles["edit-input"]}
                 />
-                <button className={styles["save-btn"]} onClick={() => handleUpdate(task.id)}>
-                  Save
-                </button>
+                <div className={styles["edit-buttons"]}>
+                  <button
+                    className={styles["save-btn"]}
+                    onClick={() => handleUpdate(task.id)}
+                  >
+                    Save
+                  </button>
+
+                  <button
+                    className={styles["cancel-btn"]}
+                    onClick={() => setEditingId(null)} 
+                  >
+                    Cancel
+                  </button>
+              </div>
+
               </>
             ) : (
               <>
@@ -76,6 +89,7 @@ export default function TaskList({
                 </h4>
                 <p>{task.description}</p>
                 <small>{task.date}</small>
+                <p><strong>Priority:</strong>{task.priority}</p>
                 <div className={styles["icons"]}>
                   <FaEdit
                     onClick={() =>

@@ -1,18 +1,23 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect} from 'react';
 import styles from './styles.module.css';
 import TaskForm from '../task-form';
 import TaskList from '../task-list';
 
 export default function TaskManager() {
-  const [tasks, setTasks] = useState([]);
+  const [tasks, setTasks] = useState(() => {
+  const savedTasks = localStorage.getItem("tasks");
+  return savedTasks ? JSON.parse(savedTasks) : [];
+});
+
   const [searchTerm, setSearchTerm] = useState('');
 
-  const addTask = (title, description, date) => {
+  const addTask = (title, description, date, priority) => {
     const newTask = {
       id: Date.now(),
       title,
       description,
       date,
+      priority,
       completed: false,
     };
     setTasks([...tasks, newTask]);
@@ -42,6 +47,10 @@ export default function TaskManager() {
   setTasks(CompletedTask);
 };
 
+useEffect(() => {
+  localStorage.setItem("tasks", JSON.stringify(tasks));
+  }, [tasks]);
+  
   return (
     <div className={styles["task-container"]}>
       <TaskForm addTask={addTask} />

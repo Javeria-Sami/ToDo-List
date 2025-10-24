@@ -5,6 +5,7 @@ const initialState = {
   title: "",
   description: "",
   date: "",
+  priority:"Low",
   error: false,
 };
 
@@ -19,7 +20,7 @@ export default function TaskForm({ addTask }) {
       updateField("error", true);
       return;
     }
-    addTask(title, description, date);
+    addTask(title, description, date, task.priority);
     setTask(initialState);
   };
 
@@ -55,6 +56,15 @@ export default function TaskForm({ addTask }) {
         value={date}
         onChange={(e) => updateField(e.target.name, e.target.value)}
       />
+      <select
+        name="priority"
+        value={task.priority}
+        onChange={(e) => updateField(e.target.name, e.target.value)}
+      >
+        <option value="Low">Low</option>
+        <option value="Medium">Medium</option>
+        <option value="High">High</option>
+      </select>
       <button onClick={handleSubmit}>Add Task</button>
     </div>
   );
