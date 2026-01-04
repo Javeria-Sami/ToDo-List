@@ -83,7 +83,7 @@ export default function TaskList({
                   className={`${styles["task-title"]} ${
                     task.completed ? styles["task-title-completed"] : ""
                   }`}
-                  onClick={() => toggleComplete(task.id)}
+                  onClick={() => toggleComplete(task.id, task.completed)}
                 >
                   {task.title}
                 </h4>

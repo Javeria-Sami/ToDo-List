@@ -1,5 +1,6 @@
-import React, { useState } from "react";
+import React, { useEffect, useState } from "react";
 import styles from "./styles.module.css";
+import { supabase } from "../../supabaseClient";
 
 const initialState = {
   title: "",
@@ -9,33 +10,62 @@ const initialState = {
   error: false,
 };
 
-export default function TaskForm({ addTask }) {
+export default function TaskForm({fetchTasks}) {
   const [task, setTask] = useState(initialState);
   const { title, description, date, error } = task;
 
-  console.log(initialState);
+const handleChange = (e) => {
+  const{name, value} = e.target;
+  setTask((prev) => ({...prev, [name]: value}));
+}
 
-  const handleSubmit = () => {
-    if (!title.trim() || !description.trim()) {
-      updateField("error", true);
-      return;
-    }
-    addTask(title, description, date, task.priority);
-    setTask(initialState);
-  };
+const updateField = (key, value) => {
+  setTask((prev) => ({ ...prev, [key]: value }));
+};
 
-  const updateField = (key, value) => {
-    setTask((prev) => ({ ...prev, [key]: value }));
-  };
+const handleSubmit = async (e) => {
+e.preventDefault();
+
+if (!title.trim() || !description.trim()) {
+  updateField("error", true);
+  return;
+}
+
+const {data, error} = await supabase.from("Tasks").insert([{
+  title: task.title,
+  description:task.description,
+  date: task.date,
+  priority: task.priority,
+}]).single();
+
+if(error)
+{
+  console.error("Error adding task: ", error.message);
+}
+
+if(data)
+{
+  console.log("Inserted data:", data);
+}
+
+if (!error) {
+
+fetchTasks();
+setTask(initialState);
+}
+
+};
+
 
   return (
-    <div className={styles["task-form"]}>
+    <form className={styles["task-form"]}  onSubmit={handleSubmit}>
       <input
         name="title"
         type="text"
         placeholder={error && !title ? "Please enter title!" : "Task Title"}
         value={title}
-        onChange={(e) => updateField(e.target.name, e.target.value)}
+        onChange={handleChange}
+        // onChange={(e) => updateField(e.target.name, e.target.value)}
         className={error && !title ? styles["error-input"] : ""}
       />
       <input
@@ -47,25 +77,28 @@ export default function TaskForm({ addTask }) {
             : "Task Description"
         }
         value={description}
-        onChange={(e) => updateField(e.target.name, e.target.value)}
+        onChange={handleChange}
+        // onChange={(e) => updateField(e.target.name, e.target.value)}
         className={error && !description ? styles["error-input"] : ""}
       />
       <input
         name="date"
         type="date"
         value={date}
-        onChange={(e) => updateField(e.target.name, e.target.value)}
+        onChange={handleChange}
+        // onChange={(e) => updateField(e.target.name, e.target.value)}
       />
       <select
         name="priority"
         value={task.priority}
-        onChange={(e) => updateField(e.target.name, e.target.value)}
+        // onChange={(e) => updateField(e.target.name, e.target.value)}
+        onChange={handleChange}
       >
         <option value="Low">Low</option>
         <option value="Medium">Medium</option>
         <option value="High">High</option>
       </select>
-      <button onClick={handleSubmit}>Add Task</button>
-    </div>
+      <button >Add Task</button>
+    </form>
   );
 }
